@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #f7f3ea;
+    background:
+      radial-gradient(circle at top, rgba(122, 198, 255, 0.12), transparent 34%),
+      linear-gradient(180deg, #08111f 0%, #0f1b30 100%);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  body {
+    @apply min-h-screen bg-ink-950 text-cream font-sans;
+  }
+
+  button,
+  input,
+  select {
+    @apply outline-none;
+  }
+
+  ::selection {
+    @apply bg-coral/40 text-cream;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[28px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-glow;
+  }
+
+  .panel-soft {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md;
+  }
+
+  .stat-card {
+    @apply panel relative overflow-hidden p-5;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-cream placeholder:text-cream/40 transition focus:border-sky/40 focus:bg-white/10;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border border-white/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] uppercase;
+  }
+
+  .action-button {
+    @apply rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-cream/75 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .theme-toggle {
+    @apply relative inline-flex h-10 w-24 items-center rounded-full border border-white/10 bg-white/10 px-2;
+  }
+
+  .theme-toggle__thumb {
+    @apply absolute left-2 h-8 w-8 rounded-full bg-white transition-transform duration-300;
+  }
+
+  .theme-toggle__label {
+    @apply ml-auto pr-2 text-xs font-semibold uppercase tracking-[0.18em] text-white;
+  }
+
+  .filter-block {
+    @apply panel-soft flex flex-col gap-2 p-3;
+  }
+
+  .filter-label {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-cream/45;
+  }
+
+  .filter-stat {
+    @apply panel-soft flex min-w-[88px] flex-col px-4 py-3 text-right;
+  }
+}
+
+@layer utilities {
+  .theme-light {
+    background:
+      radial-gradient(circle at top, rgba(255, 122, 89, 0.08), transparent 34%),
+      linear-gradient(180deg, #f7f3ea 0%, #efe9dd 100%);
+    color: #102033;
+  }
+
+  .theme-light .app-shell,
+  .theme-light.bg-ink-950,
+  .theme-light .bg-ink-950 {
+    background-color: transparent !important;
+  }
+
+  .theme-light .panel {
+    background: rgba(255, 255, 255, 0.68) !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 24px 60px rgba(148, 163, 184, 0.18) !important;
+  }
+
+  .theme-light .panel-soft,
+  .theme-light .stat-card,
+  .theme-light .field,
+  .theme-light .action-button,
+  .theme-light .theme-toggle {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+  }
+
+  .theme-light .theme-toggle__thumb {
+    background: #102033 !important;
+  }
+
+  .theme-light .theme-toggle__label,
+  .theme-light .text-white,
+  .theme-light .text-cream,
+  .theme-light .text-cream\/80,
+  .theme-light .text-cream\/75,
+  .theme-light .text-cream\/70,
+  .theme-light .text-cream\/65,
+  .theme-light .text-cream\/60,
+  .theme-light .text-cream\/55,
+  .theme-light .text-cream\/50,
+  .theme-light .text-cream\/45,
+  .theme-light .text-cream\/40 {
+    color: #102033 !important;
+  }
+
+  .theme-light .placeholder\:text-cream\/40::placeholder {
+    color: rgba(16, 32, 51, 0.45) !important;
+  }
+
+  .theme-light .bg-white\/5,
+  .theme-light .bg-white\/10,
+  .theme-light .bg-white\/\[0\.03\] {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+  }
+
+  .theme-light .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.1) !important;
+  }
+
+  .theme-light .bg-ink-900 {
+    background-color: #f7f3ea !important;
+    color: #102033 !important;
+  }
+}
