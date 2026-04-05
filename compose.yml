@@ -1,0 +1,9 @@
+services:
+  pulse-ledger:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pulse-ledger
+    ports:
+      - "8080:80"
+    restart: unless-stopped

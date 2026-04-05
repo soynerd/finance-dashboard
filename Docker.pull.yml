@@ -1,0 +1,7 @@
+services:
+  pulse-ledger:
+    image: soynerd/finance-dashboard:1.0.0.RELEASE
+    container_name: pulse-ledger
+    ports:
+      - "8080:80"
+    restart: unless-stopped
